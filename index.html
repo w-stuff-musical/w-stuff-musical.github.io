@@ -1493,13 +1493,21 @@
         notes = strip4KText(notes);
       }
 
-      // Detect 4K in Format and strip duplicate raw text so 4K badge + clean text renders
+            // Detect 4K in Format and strip duplicate raw text so 4K badge + clean text renders
       if (format && fourKDetector.test(format)) {
         is4K = true;
         format = strip4KText(format);
       }
 
-      return { cast, notes, format, is4K };
+      // Separate personal/purple notes marked with //
+      let personalNotes = "";
+      if (notes && notes.includes("//")) {
+        const parts = notes.split(/\s*\/\/\s*/);
+        notes = (parts.shift() || "").trim().replace(/[,.;:\s]+$/, "");
+        personalNotes = parts.map((p) => p.trim()).filter(Boolean).join(" · ");
+      }
+
+      return { cast, notes, personalNotes, format, is4K };
     }
 
     /**
@@ -1647,7 +1655,7 @@
           season: currentSeason,
           titleDate: col2 || showName,
           cast: parsed.cast,
-          notes: parsed.notes,
+          notes: parsed.notes, personalNotes: parsed.personalNotes,
           format: parsed.format,
           is4K,
           statuses,
@@ -1707,7 +1715,7 @@
         items.push({
           titleDate: col0 || "Untitled Concert",
           cast: parsed.cast,
-          notes: parsed.notes,
+          notes: parsed.notes, personalNotes: parsed.personalNotes,
           format: parsed.format,
           is4K,
           statuses,
@@ -2040,7 +2048,15 @@
              </div>
            </div>`
         : "";
-
+            const personalNotesHtml = entry.personalNotes
+        ? `<div class="flex items-start gap-2 text-xs sm:text-sm text-purple-900 dark:text-purple-200 bg-purple-50/90 dark:bg-purple-950/40 rounded-xl p-2.5 border border-purple-200/80 dark:border-purple-800/60">
+             <i class="fa-solid fa-bookmark text-purple-600 dark:text-purple-300 mt-0.5 text-xs shrink-0"></i>
+             <div class="break-words min-w-0 italic font-medium">
+               ${renderMultilineHtml(entry.personalNotes)}
+             </div>
+           </div>`
+        : "";
+      
       // Render Format section with prominent 4K badge whenever is4K is true
       const fourKBadgeHtml = entry.is4K
         ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide bg-gradient-to-r from-rose-600 to-amber-500 text-white shadow-xs">4K</span>`
@@ -2075,6 +2091,7 @@
           <div class="space-y-2 pt-1">
             ${castHtml}
             ${notesHtml}
+            ${personalNotesHtml}         
             ${formatHtml}
           </div>
         </article>
@@ -2208,7 +2225,7 @@
           season: currentSeason,
           titleDate,
           cast: parsed.cast,
-          notes: parsed.notes,
+          notes: parsed.notes, personalNotes: parsed.personalNotes,
           format: parsed.format,
           is4K: false,
           statuses,
@@ -2457,6 +2474,14 @@
              </div>
            </div>`
         : "";
+          const personalNotesHtml = entry.personalNotes
+      ? `<div class="flex items-start gap-2 text-xs sm:text-sm text-purple-900 dark:text-purple-200 bg-purple-50/90 dark:bg-purple-950/40 rounded-xl p-2.5 border border-purple-200/80 dark:border-purple-800/60">
+           <i class="fa-solid fa-bookmark text-purple-600 dark:text-purple-300 mt-0.5 text-xs shrink-0"></i>
+           <div class="break-words min-w-0 italic font-medium">
+             ${renderMultilineHtml(entry.personalNotes)}
+           </div>
+         </div>`
+      : "";
 
       const formatHtml = entry.format
         ? `<div class="flex items-center flex-wrap gap-1.5 text-xs text-slate-600 dark:text-slate-300 pt-0.5">
@@ -2490,6 +2515,7 @@
           <div class="space-y-2 pt-1">
             ${castHtml}
             ${notesHtml}
+            ${personalNotesHtml}
             ${formatHtml}
           </div>
         </article>
