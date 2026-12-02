@@ -1174,7 +1174,11 @@
     function switchVideoSubTab(subKey) {
       if (!appState.subTabs[subKey]) return;
       appState.activeVideoSubTab = subKey;
-
+      const generalNotesBox = document.getElementById("musical-general-notes");
+      if (generalNotesBox) {
+        generalNotesBox.classList.toggle("hidden", subKey !== "musical");
+      }
+      
       // Update sub-tab button visual states
       document.querySelectorAll(".video-subtab-btn").forEach((btn) => {
         const isActive = btn.dataset.videoSubtab === subKey;
