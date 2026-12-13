@@ -2120,18 +2120,15 @@
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       let text = btn.dataset.copyText || "";
-      const headerBox = btn.previousElementSibling;
-      if (headerBox && headerBox.children.length > 1) {
-        const badges = Array.from(headerBox.children)
-          .slice(1)
-          .flatMap((el) => {
-            const spans = Array.from(el.querySelectorAll("span"));
-            return spans.length ? spans : [el];
-          })
+      const card = btn.closest("article");
+      if (card) {
+        const badgeEls = card.querySelectorAll("div.space-y-1 > div:not(:first-child) span");
+        const badges = Array.from(badgeEls)
           .map((el) => el.textContent.trim())
-          .filter((b) => b && !text.toLowerCase().includes(b.toLowerCase()));
+          .filter(Boolean);
         if (badges.length) {
-          text = `${text} [${badges.join(", ")}]`;
+          const cleanBase = text.replace(/\s*\[[^\]]+\]\s*$/, "").trim();
+          text = `${cleanBase} [${badges.join(" / ")}]`;
         }
       }
       copyText(text, "Copied to clipboard!");
