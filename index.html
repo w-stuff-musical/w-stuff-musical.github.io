@@ -2120,6 +2120,11 @@
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       let text = btn.dataset.copyText || "";
+      text = text
+        .replace(/\s*\|\s*(?:VLT|NFT|NFS|pro[\s-]?shot(?:\/live(?:stream)?)?|live(?:stream)?)\b/gi, "")
+        .replace(/\s*\[[^\]]+\]\s*$/, "")
+        .trim();
+
       const card = btn.closest("article");
       if (card) {
         const badgeEls = card.querySelectorAll("div.space-y-1 > div:not(:first-child) span");
@@ -2127,8 +2132,7 @@
           .map((el) => el.textContent.trim())
           .filter(Boolean);
         if (badges.length) {
-          const cleanBase = text.replace(/\s*\[[^\]]+\]\s*$/, "").trim();
-          text = `${cleanBase} [${badges.join(" / ")}]`;
+          text = `${text} [${badges.join(" / ")}]`;
         }
       }
       copyText(text, "Copied to clipboard!");
