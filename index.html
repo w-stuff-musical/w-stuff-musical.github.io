@@ -2116,14 +2116,28 @@
     }
 
     function bindCopyButtons(container) {
-      container.querySelectorAll(".copy-entry-btn").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          copyText(btn.dataset.copyText || "", "Copied to clipboard!");
-        });
-      });
-    }
-
+  container.querySelectorAll(".copy-entry-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      let text = btn.dataset.copyText || "";
+      const headerBox = btn.previousElementSibling;
+      if (headerBox && headerBox.children.length > 1) {
+        const badges = Array.from(headerBox.children)
+          .slice(1)
+          .flatMap((el) => {
+            const spans = Array.from(el.querySelectorAll("span"));
+            return spans.length ? spans : [el];
+          })
+          .map((el) => el.textContent.trim())
+          .filter((b) => b && !text.toLowerCase().includes(b.toLowerCase()));
+        if (badges.length) {
+          text = `${text} [${badges.join(", ")}]`;
+        }
+      }
+      copyText(text, "Copied to clipboard!");
+    });
+  });
+}
 
     /**
      * =========================================================
