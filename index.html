@@ -2119,22 +2119,24 @@
   container.querySelectorAll(".copy-entry-btn").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
-      let text = btn.dataset.copyText || "";
-      text = text
-        .replace(/\s*\|\s*(?:VLT|NFT|NFS|pro[\s-]?shot(?:\/live(?:stream)?)?|live(?:stream)?)\b/gi, "")
-        .replace(/\s*\[[^\]]+\]\s*$/, "")
-        .trim();
+      const raw = (btn.dataset.copyText || "").trim();
+      const titleMatch = raw.match(/^(.*?)\s*\|\s*((?:(?:very\s+)?limited\s+trade|VLT|LT|NFT|NFS|pro[\s-]?shot(?:\/live(?:stream)?)?|live(?:stream)?)(?:\s*\([^)]*\))?)\s*$/i);
+
+      let baseTitle = titleMatch ? titleMatch[1].trim() : raw.replace(/\s*\[[^\]]+\]\s*$/, "").trim();
+      const titleStatus = titleMatch ? titleMatch[2].trim() : "";
 
       const card = btn.closest("article");
-      if (card) {
-        const badgeEls = card.querySelectorAll("div.space-y-1 > div:not(:first-child) span");
-        const badges = Array.from(badgeEls)
-          .map((el) => el.textContent.trim())
-          .filter(Boolean);
-        if (badges.length) {
-          text = `${text} [${badges.join(" / ")}]`;
-        }
-      }
+      const domBadges = card
+        ? Array.from(card.querySelectorAll("div.space-y-1 > div:not(:first-child) span"))
+            .map((el) => el.textContent.trim())
+            .filter(Boolean)
+        : [];
+
+      const finalBadges = titleStatus
+        ? [titleStatus, ...domBadges.filter((b) => !/^(?:(?:very\s+)?limited\s+trade|VLT|LT|NFT|NFS)\b/i.test(b))]
+        : domBadges;
+
+      const text = finalBadges.length ? `${baseTitle} [${finalBadges.join(" / ")}]` : baseTitle;
       copyText(text, "Copied to clipboard!");
     });
   });
