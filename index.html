@@ -1760,8 +1760,8 @@
         style = "bg-emerald-100 text-emerald-700 border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800";
       } else if (lower.includes("private")) {
         style = "bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-950/70 dark:text-amber-200 dark:border-amber-800";
-      } else if (/\(\d+:\d+\)|^\d+:\d+$/.test(lower)) {
-        style = "bg-teal-100 text-teal-800 border-teal-300 dark:bg-teal-950/70 dark:text-teal-200 dark:border-teal-700";
+      } else if (/(\(\d+:\d+\)|\b\d+:\d+|\blt\b|limited\s*trade)/i.test(lower)) {
+        style = "bg-[#275163] text-[#e6f2f5] border-[#1d3e4d] dark:bg-[#275163] dark:text-[#e6f2f5] dark:border-[#376c82]";
       } else if (/^lt\b|ratio/i.test(lower)) {
         style = "bg-indigo-100 text-indigo-800 border-indigo-200 dark:bg-indigo-950/70 dark:text-indigo-200 dark:border-indigo-700";
       } else if (status.includes("⚝")) {
