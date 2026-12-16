@@ -1936,7 +1936,8 @@
 
       statsEl.innerHTML = `
         <i class="fa-solid fa-ticket text-royal-600 dark:text-royal-300"></i>
-        <span><strong class="text-slate-800 dark:text-white">${showCount}</strong> Show${showCount === 1 ? "" : "s"} · <strong class="text-slate-800 dark:text-white">${filtered.length}</strong> Video${filtered.length === 1 ? "" : "s"}</span>
+        <span><strong class="text-slate-800 dark:text-white">${showCount}</strong> Show${showCount === 1 ? "" : "s"} · <i class="fa-solid fa-hard-drive text-royal-600 dark:text-royal-300 mx-1"></i>
+        <strong class="text-slate-800 dark:text-white">${filtered.length}</strong> Video${filtered.length === 1 ? "" : "s"}</span>
       `;
 
       if (toggleBtn) {
@@ -1990,7 +1991,7 @@
                 class="video-season-btn w-full px-4 py-2.5 pl-7 flex items-center justify-between gap-2 text-left bg-slate-50/70 dark:bg-slate-800/40 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition-colors">
                 <div class="flex items-center gap-2 min-w-0">
                   <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 shrink-0 transition-transform duration-200 ${isSeasonOpen ? "rotate-90" : ""}"></i>
-                  <i class="fa-regular fa-clock text-xs text-slate-400 shrink-0"></i>
+                  <i class="fa-solid fa-clock text-xs text-slate-400 shrink-0"></i>
                   <span class="font-semibold text-xs sm:text-sm text-slate-700 dark:text-slate-200 whitespace-normal break-words leading-snug text-left">${escapeHtml(group.label)}</span>
                 </div>
                 <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
@@ -2099,7 +2100,7 @@
 
       const seasonHtml = !isConcert && entry.season
         ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-             <i class="fa-regular fa-calendar-days text-[10px]"></i> ${escapeHtml(entry.season)}
+             <i class="fa-solid fa-clock text-[10px]"></i> ${escapeHtml(entry.season)}
            </span>`
         : "";
 
@@ -2543,7 +2544,7 @@
 
       const seasonHtml = entry.season
         ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-             <i class="fa-regular fa-calendar-days text-[10px]"></i> ${escapeHtml(entry.season)}
+             <i class="fa-solid fa-clock text-[10px]"></i> ${escapeHtml(entry.season)}
            </span>`
         : "";
 
@@ -2632,7 +2633,8 @@
 
       statsEl.innerHTML = `
         <i class="fa-solid fa-ticket text-royal-600 dark:text-royal-300"></i>
-        <span><strong class="text-slate-800 dark:text-white">${showCount}</strong> Show${showCount === 1 ? "" : "s"} · <strong class="text-slate-800 dark:text-white">${filtered.length}</strong> Audio${filtered.length === 1 ? "" : "s"}</span>
+        <span><strong class="text-slate-800 dark:text-white">${showCount}</strong> Show${showCount === 1 ? "" : "s"} ·? <i class="fa-solid fa-hard-drive text-royal-600 dark:text-royal-300 mx-1"></i>
+        <strong class="text-slate-800 dark:text-white">${filtered.length}</strong> Audio${filtered.length === 1 ? "" : "s"}</span>
       `;
 
       if (toggleBtn) {
@@ -2686,7 +2688,7 @@
                 class="audio-season-btn w-full px-4 py-2.5 pl-7 flex items-center justify-between gap-2 text-left bg-slate-50/70 dark:bg-slate-800/40 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition-colors">
                 <div class="flex items-center gap-2 min-w-0">
                   <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 shrink-0 transition-transform duration-200 ${isSeasonOpen ? "rotate-90" : ""}"></i>
-                  <i class="fa-regular fa-clock text-xs text-slate-400 shrink-0"></i>
+                  <i class="fa-solid fa-clock text-xs text-slate-400 shrink-0"></i>
                   <span class="font-semibold text-xs sm:text-sm text-slate-700 dark:text-slate-200 whitespace-normal break-words leading-snug text-left">${escapeHtml(group.label)}</span>
                 </div>
                 <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
