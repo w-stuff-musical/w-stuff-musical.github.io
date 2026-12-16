@@ -406,7 +406,7 @@
         <!-- Stats Summary & Expand/Collapse All (Hidden on flat Concert list) -->
         <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between flex-wrap gap-2 text-xs text-slate-500 dark:text-slate-400">
           <div id="video-stats" class="font-medium flex items-center gap-1.5">
-            <i class="fa-solid fa-database text-royal-600 dark:text-royal-300"></i>
+            <i class="fa-solid fa-ticket text-royal-600 dark:text-royal-300"></i>
             <span>Loading catalog...</span>
           </div>
           <button id="video-toggle-all" type="button"
@@ -536,7 +536,7 @@
 
           <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between flex-wrap gap-2 text-xs text-slate-500 dark:text-slate-400">
             <div id="audio-stats" class="font-medium flex items-center gap-1.5">
-              <i class="fa-solid fa-database text-royal-600 dark:text-royal-300"></i>
+              <i class="fa-solid fa-ticket text-royal-600 dark:text-royal-300"></i>
               <span>Loading audio catalog...</span>
             </div>
             <button id="audio-toggle-all" type="button"
@@ -605,7 +605,7 @@
 
           <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between flex-wrap gap-2 text-xs text-slate-500 dark:text-slate-400">
             <div id="script-stats" class="font-medium flex items-center gap-1.5">
-              <i class="fa-solid fa-database text-royal-600 dark:text-royal-300"></i>
+              <i class="fa-solid fa-ticket text-royal-600 dark:text-royal-300"></i>
               <span>Loading script catalog...</span>
             </div>
           </div>
@@ -1935,7 +1935,7 @@
       const autoExpand = isSearching;
 
       statsEl.innerHTML = `
-        <i class="fa-solid fa-database text-royal-600 dark:text-royal-300"></i>
+        <i class="fa-solid fa-ticket text-royal-600 dark:text-royal-300"></i>
         <span><strong class="text-slate-800 dark:text-white">${showCount}</strong> Show${showCount === 1 ? "" : "s"} · <strong class="text-slate-800 dark:text-white">${filtered.length}</strong> Video${filtered.length === 1 ? "" : "s"}</span>
       `;
 
@@ -2907,7 +2907,7 @@
       });
 
       statsEl.innerHTML = `
-        <i class="fa-solid fa-database text-royal-600 dark:text-royal-300"></i>
+        <i class="fa-solid fa-ticket text-royal-600 dark:text-royal-300"></i>
         <span><strong class="text-slate-800 dark:text-white">${filtered.length}</strong> Script${filtered.length === 1 ? "" : "s"}</span>
       `;
 
