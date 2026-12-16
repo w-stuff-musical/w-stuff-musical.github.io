@@ -232,7 +232,7 @@
             <span>STATUS</span>
           </h3>
           <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-            <i class="fa-regular fa-circle-arrow-up"></i>
+            <i class="fa-solid fa-circle-up"></i>
             Last Update: December 2026
           </span>
         </div>
@@ -2068,7 +2068,7 @@
       const filtered = getFilteredItemsForActiveSubTab();
 
       statsEl.innerHTML = `
-        <i class="fa-solid fa-database text-royal-600 dark:text-royal-300"></i>
+        <i class="fa-solid fa-ticket text-royal-600 dark:text-royal-300"></i>
         <span><strong class="text-slate-800 dark:text-white">${filtered.length}</strong> Concert${filtered.length === 1 ? "" : "s"}</span>
       `;
 
@@ -2121,7 +2121,7 @@
         : "";
             const personalNotesHtml = entry.personalNotes
         ? `<div class="flex items-start gap-2 text-xs sm:text-sm text-purple-900 dark:text-purple-200 bg-purple-50/90 dark:bg-purple-950/40 rounded-xl p-2.5 border border-purple-200/80 dark:border-purple-800/60">
-             <i class="fa-solid fa-bookmark text-purple-600 dark:text-purple-300 mt-0.5 text-xs shrink-0"></i>
+             <i class="fa-solid fa-comments text-purple-600 dark:text-purple-300 mt-0.5 text-xs shrink-0"></i>
              <div class="break-words min-w-0 italic font-medium">
                ${renderMultilineHtml(entry.personalNotes)}
              </div>
