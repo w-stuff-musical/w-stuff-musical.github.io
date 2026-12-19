@@ -2221,6 +2221,7 @@
         const col1 = String(row[1] || "").trim();
         const col2 = String(row[2] || "").trim();
         const col3 = String(row[3] || "").trim();
+        const col4 = String(row[4] || "").trim();
 
         if (/^show$/i.test(col0) || /^title\s*[-–|]/i.test(col2) || /^title$/i.test(col2)) {
           continue;
@@ -2263,6 +2264,7 @@
           cast: parsed.cast,
           notes: parsed.notes, personalNotes: parsed.personalNotes,
           format: parsed.format,
+          setlist: col4,
           is4K: false,
           statuses,
           searchBlob
@@ -2530,6 +2532,24 @@
       const cleanTitle = entry.titleDate
         .replace(/\s*\|\s*(?:(?:V?LT|NFT|NFS)\b[^|]*|(?:♔|✦)?(?:ws|wonderful|fhp)\s*master[^|]*)/gi, "")
         .trim();
+            let setlistHtml = "";
+      if (entry.setlist) {
+        window._audioSetlistStore = window._audioSetlistStore || [];
+        const slIdx = window._audioSetlistStore.push({
+          title: cleanTitle,
+          cast: entry.cast || "",
+          setlist: entry.setlist
+        }) - 1;
+        setlistHtml = `
+          <div class="pt-1">
+            <button type="button" onclick="event.stopPropagation(); openAudioSetlistView(${slIdx})"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-royal-50 hover:bg-royal-100 dark:bg-royal-900/30 dark:hover:bg-royal-900/50 text-royal-700 dark:text-royal-300 border border-royal-200/80 dark:border-royal-800 transition-colors">
+              <i class="fa-solid fa-rectangle-list"></i>
+              <span>View Setlist</span>
+              <i class="fa-solid fa-arrow-right text-[10px] opacity-75"></i>
+            </button>
+          </div>`;
+      }
 
       return `
         <article class="p-4 hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors space-y-2.5">
@@ -2553,9 +2573,70 @@
             ${notesHtml}
             ${personalNotesHtml}
             ${formatHtml}
+            ${setlistHtml}
           </div>
         </article>
       `;
+    }
+    
+    function openAudioSetlistView(idx) {
+      const data = (window._audioSetlistStore || [])[idx];
+      if (!data) return;
+
+      let overlay = document.getElementById("audio-setlist-view");
+      if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "audio-setlist-view";
+        overlay.className = "fixed inset-0 z-50 bg-slate-50 dark:bg-slate-950 overflow-y-auto";
+        document.body.appendChild(overlay);
+      }
+
+      const rawLines = data.setlist.replace(/\r\n/g, "\n").split("\n").map((l) => l.trim()).filter(Boolean);
+      const listHtml = rawLines.map((line, i) => {
+        if (i === 0 && /^set\s*list\s*:?$/i.test(line)) return "";
+        if (/:$/.test(line)) {
+          return `<div class="pt-4 pb-1 text-xs font-extrabold uppercase tracking-wider text-royal-600 dark:text-royal-300">${escapeHtml(line)}</div>`;
+        }
+        return `<div class="py-2 border-b border-slate-100 dark:border-slate-800/80 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed flex items-start gap-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-royal-400 dark:bg-royal-500 mt-2 shrink-0"></span>
+          <span class="break-words min-w-0">${escapeHtml(line)}</span>
+        </div>`;
+      }).join("");
+
+      overlay.innerHTML = `
+        <div class="sticky top-0 z-10 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+          <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <button type="button" onclick="closeAudioSetlistView()"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+              <i class="fa-solid fa-arrow-left text-xs"></i>
+              <span>Back</span>
+            </button>
+            <div class="inline-flex items-center gap-1.5 text-xs font-bold text-royal-600 dark:text-royal-300">
+              <i class="fa-solid fa-rectangle-list"></i>
+              <span>Setlist</span>
+            </div>
+          </div>
+        </div>
+        <div class="max-w-3xl mx-auto px-4 py-5 space-y-4">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-2">
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug break-words">${escapeHtml(data.title)}</h2>
+            ${data.cast ? `<div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"><i class="fa-solid fa-users text-slate-400 mt-1 text-xs shrink-0"></i><div class="break-words min-w-0">${renderMultilineHtml(data.cast)}</div></div>` : ""}
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+            ${listHtml}
+          </div>
+        </div>
+      `;
+
+      overlay.classList.remove("hidden");
+      overlay.scrollTop = 0;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeAudioSetlistView() {
+      const overlay = document.getElementById("audio-setlist-view");
+      if (overlay) overlay.classList.add("hidden");
+      document.body.style.overflow = "";
     }
 
     function renderGroupedAudioCatalog(subKey) {
